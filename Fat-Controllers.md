@@ -2,7 +2,7 @@ My latest project is built using the Castle Project stack (Monorail, Windsor, an
 
 All that is really just background to this post.The key point is that we are building a MVC web application. As a result of that  experience I wanted to talk about one of the anti-patterns we find ourselves encountering.
 
-The Fat Controller
+## The Fat Controller
 
 It’s a big project and we are beginning to get the whiff of where you can give yourself pain using an MVC frameworks. The big one for us is the issue of the ‘fat’ controller. it’s pretty easy to recognize the stink of the fat controller smell. The controller is hundreds of lines long, packed with actions, and the actions are long swathes of code, not the handful of lines that they should be. The two main causes of the stink seem to be:
 
@@ -20,13 +20,13 @@ That kind of pain tends to lead to cut & paste and re-use. Cut & paste reuse is 
 
 The more the controllers know about the domain, the more sticky they make it. Want to change the domain, well now you have to change the controllers too. And maybe those UI templates if your domain model was being directly consumed by the view. And that kind of change is more expensive because your refactoring tools probably don’t read your templates.
 
-Skinny Controllers, Fat Model
+## Skinny Controllers, Fat Model
 
 For my part, the worst smell comes from the controller becoming dependent on the domain. The controller begins to hold domain logic, holding the knowledge of what is is to ship a cargo, purchase a product, make a payment. The domain objects become aneamic, their only role to hold data The interaction becomes a controller setting properties on the domain objects. The controller becomes vampiric, it grows fat by sucking the life-blood out of your domain, which ends up weak, drained, and anaemic.
 
 This is the good old problem of domain-logic in code-behind that we had in ASP.NET webforms. Indeed Webforms are just another type of controller, a page controller, and switching to an application controller model does not remove the need for us to watch for domain logic creeping into the controller. There can be a tempation to believe that just because the controller is easier to test it is now safe to put domain logic in there. Do not fall into that trap.
 
-Fighting the Flab
+## Fighting the Flab
 
 Our current solution to this smell is to review our controllers to ensure that they are doing very little work. We push responsibility for co-ordinating between domain objects to domain level services. The services have no state, they just co-ordinate the actions of domain objects, such as getting an instance of an entity from the repository and then calling methods on it. This properly belongs in a service that co-ordinates that part of our domain, not the controller whose job is to co-ordinate between the domain (model) and view. 
 
@@ -34,7 +34,7 @@ I suspect, but have no evidence, that a bottom up (or inside-out) and not top do
 
 The Rails Way is Skinny Controller, Fat Model and its a good mantra to pick up as you approach development with .NET MVC applications.
 
-Beware God Controllers
+## Beware God Controllers
 
 The god controller is really just a variation of the god object anti-pattern. Fat Controllers have become God Controllers when they take responsibility for handling too many requests. The pathological case is a site that has just the one controller which handles all requests from the client. Whereas the WebForms page controller forced us into a controller per page, MVC applications don’t force us down this route. So we have to make sensible decisions about what responsibilites each of our controllers should have.
 
@@ -73,6 +73,6 @@ for the Feature Envy
 smells helps uncover the places where refactoring will help push logic
 out of the domain level service and into the domain objects.
 
-Keeping Fit
+## Keeping Fit
 
 Development is a bit like life. It is easy to get flabby. We just need to get lazy and eat too many things that are bad for us. The trouble is that once you become overweight it gets harder and harder to lose that weight. So if you don’t want to end up with controllers so overweight that they require surgical intervention, you need to watch how you code them and refactor mercilessly once you see those fat deposits accumulating.
