@@ -1,5 +1,5 @@
 # Welcome to the Paramore wiki!
 
 ## Documentation
-Please see our [ReadTheDocs site](https://paramore.readthedocs.io/en/latest/) for our documentation.
+Please see our [documentation](https://brightercommand.gitbook.io/paramore-brighter-documentation/).
 
